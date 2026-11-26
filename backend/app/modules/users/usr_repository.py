@@ -6,13 +6,22 @@ from sqlalchemy.orm import Session
 from app.modules.users.usr_model import User
 
 
-def get_by_username(db: Session, username: str) -> User | None:
-    """ 로그인 아이디로 회원을 조회한다. """
-    statement = (
+def get_by_id(db: Session, id: int) -> User | None:
+    """ 식별자 id 로 회원을 조회한다. """
+    stmt = (
         select(User)
-        .where(User.username == username)
+        .where(User.id == id)
     )
-    return db.scalar(statement)
+    return db.scalar(stmt)
+
+
+def get_by_email(db:Session, email:str) -> User | None:
+    """ 로그인 이메일로 회원을 조회한다. """
+    stmt = (
+        select(User)
+        .where(User.email == email)
+    )
+    return db.scalar(stmt)
 
 
 def add_user(db: Session, user: User) -> User:

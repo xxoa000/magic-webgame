@@ -10,8 +10,8 @@ from app.core.base import Base
 class User(Base):
     __tablename__ = "users"
     __table_args__ = (
-        CheckConstraint("status IN (0, 1, 3, 9)", name="ck_users_status"),
-        CheckConstraint("auth IN (0, 1, 9)", name="ck_users_auth"),
+        CheckConstraint("status IN (0, 1, 2, 3, 9)", name="ck_users_status"),
+        CheckConstraint("role IN (0, 1, 9)", name="ck_users_role"),
         {"comment": "회원 계정"},
     )
 
@@ -22,16 +22,23 @@ class User(Base):
         comment="회원 고유 번호",
     )
 
-    username: Mapped[str] = mapped_column(
+    email: Mapped[str | None] = mapped_column(
+        String(255),
+        unique=True,
+        nullable=True,
+        comment="이메일 = 로그인 아이디",
+    )
+
+    name: Mapped[str | None] = mapped_column(
         String(50),
         unique=True,
-        nullable=False,
-        comment="로그인 아이디",
+        nullable=True,
+        comment="이름 or 닉네임",
     )
-    password_hash: Mapped[str] = mapped_column(
+    password: Mapped[str | None] = mapped_column(
         String(255),
-        nullable=False,
-        comment="비밀번호 해시",
+        nullable=True,
+        comment="비밀번호(해시화)",
     )
 
     status: Mapped[int] = mapped_column(
@@ -39,9 +46,9 @@ class User(Base):
         nullable=False,
         default=1,
         server_default="1",
-        comment="계정 상태: 0=휴면, 1=활성, 3=제재, 9=탈퇴",
+        comment="계정 상태: 0=휴면, 1=활성, 2=탈퇴유예, 3=제재중, 9=탈퇴",
     )
-    auth: Mapped[int] = mapped_column(
+    role: Mapped[int] = mapped_column(
         SmallInteger,
         nullable=False,
         default=0,

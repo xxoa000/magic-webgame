@@ -9,12 +9,15 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.health import router as health_router
 from app.api.v1.v1_router import v1_router
 
 
-app = FastAPI()
+app = FastAPI(title="Magic Webgame API")
+# docs 에서 health 확인하는 router 연결
+app.include_router(health_router)
 # router 경로 앞에 /v1 을 붙이는 코드
-app.include_router(v1_router)
+app.include_router(v1_router, prefix="/api")
 
 
 """ Next.js 화면에서 FastAPI 응답을 받아 표시하기. """
@@ -23,9 +26,3 @@ app.add_middleware(
     allow_origins=["http://localhost:3003"],
     allow_methods=["GET"]
 )
-
-@app.get("/health")
-def health():
-    """ 서버가 요청을 받고 응답할 수 있는지 확인하는 기능. """
-
-    return {"status":"ok"}

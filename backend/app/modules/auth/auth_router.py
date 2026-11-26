@@ -3,19 +3,30 @@
 
 
 
-# prefix 와 붙어서 경로는 POST v1/auth/signup 이 된다.
-from fastapi import APIRouter, Depends
-from sqlalchemy.orm import Session
+# prefix 와 붙어서 경로는 POST api/v1/auth/signup 이 된다.
+from fastapi import APIRouter
 
-from app.core.database import get_db
-from app.modules.auth.auth_schemas import UserCreate, UserResponse
+from app.common.dependencies import DBSession
+from app.core.redis_client import redis_client
+from app.core.security import create_access_token
+from app.modules.auth.auth_schemas import LoginRequest, TokenResponse, UserCreate, UserResponse
 from app.modules.auth.auth_service import AuthService
 
 
 router = APIRouter(prefix="/auth")
-auth_svc = AuthService
 
 @router.post("/signup", response_model = UserResponse, status_code=201)
-def signup(data:UserCreate, db: Session=Depends(get_db)):
-    
-    return auth_svc.create_me(db, data)
+def signup(data:UserCreate, db: DBSession):
+    """ 회원가입. """
+    service = AuthService(db, redis_client)
+    return service.create_me(data)
+
+@router.post("/login", response_model=TokenResponse)
+def login(data: LoginRequest, db: DBSession) -> TokenResponse:
+    """ 로그인. """
+    service = AuthService(db, redis_client)
+    user = service.authenticate_me(data)
+    # app.core.security 에서 만들어둔 토큰 생성 메서드 호출 -> JWT 발급
+    token = create_access_token(user.id)
+    # TokenResponse 반환
+    return TokenResponse(access_token=token)
