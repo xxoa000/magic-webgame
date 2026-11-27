@@ -4,9 +4,9 @@
 
 
 # prefix 와 붙어서 경로는 POST api/v1/auth/signup 이 된다.
-from fastapi import APIRouter
+from fastapi import APIRouter, Response
 
-from app.common.dependencies import DBSession
+from app.common.dependencies import CurrentUser, DBSession
 from app.core.redis_client import redis_client
 from app.core.security import create_access_token
 from app.modules.auth.auth_schemas import LoginRequest, TokenResponse, UserCreate, UserResponse
@@ -15,11 +15,18 @@ from app.modules.auth.auth_service import AuthService
 
 router = APIRouter(prefix="/auth")
 
+# test 용도. 실제 코드적 활용은 없음
+@router.get("/me")
+def me(current_user: CurrentUser) -> dict[str, int]:
+    return {"id": current_user.id}
+
+
 @router.post("/signup", response_model = UserResponse, status_code=201)
 def signup(data:UserCreate, db: DBSession):
     """ 회원가입. """
     service = AuthService(db, redis_client)
     return service.create_me(data)
+
 
 @router.post("/login", response_model=TokenResponse)
 def login(data: LoginRequest, db: DBSession) -> TokenResponse:
@@ -30,3 +37,10 @@ def login(data: LoginRequest, db: DBSession) -> TokenResponse:
     token = create_access_token(user.id)
     # TokenResponse 반환
     return TokenResponse(access_token=token)
+
+
+@router.post("/logout", status_code=204)
+def logout(current_user: CurrentUser) -> Response:
+    """ 로그아웃.
+        204: No Content. 서버가 요청을 성공적으로 처리했지만, 돌려줄 데이터는 없다는 뜻. """
+    return Response(status_code=204)

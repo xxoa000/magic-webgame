@@ -63,10 +63,14 @@ class AuthService:
     def authenticate_me(self, data: LoginRequest) -> User:
         """ 로그인 사용자 인증. """
         # 아이디로 사용자 조회
-        user = usr_repo.get_by_id(self._db, data.id)
+        user = usr_repo.get_by_email(self._db, data.email)
         # 비밀번호 검증
         data_pw = data.password.get_secret_value()
-        if user is None or not verify_pw(data_pw, user.password):
+        if (
+            user is None
+            or user.password is None
+            or not verify_pw(data_pw, user.password)
+        ):
             raise HTTPException(
                 status_code=401,    # Unauthorized
                 detail="아이디 또는 비밀번호가 올바르지 않습니다.",
