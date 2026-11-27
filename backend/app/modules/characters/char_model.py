@@ -112,6 +112,14 @@ class Char(Base):
         comment="캐릭터 상태: 0=사망, 1=생존"
     )
 
+    gold: Mapped[int] = mapped_column(
+        BigInteger,
+        nullable=False,
+        default=0,
+        server_default="0",
+        comment="캐릭터 소지금",
+    )
+
 
 
 class CharStory(Base):

@@ -15,10 +15,11 @@ class Inventory(Base):
         primary_key=True,
         comment="캐릭터 id",
     )
-    item_code: Mapped[str] = mapped_column(
-        String(64),
+    item_id: Mapped[int] = mapped_column(
+        BigInteger,
+        ForeignKey("items.id"),
         primary_key=True,
-        comment="아이템 코드(맵+종류+id+등급)",
+        comment="아이템 id",
     )
     item_name: Mapped[str] = mapped_column(
         String(64),
@@ -89,35 +90,46 @@ class CharEquip(Base):
     char_id: Mapped[int] = mapped_column(
         BigInteger,
         ForeignKey("chars.id"), 
-        primary_key=True
+        primary_key=True,
+        comment="캐릭터 id",
     )
     hat: Mapped[str | None] = mapped_column(
-        String(64)
+        String(64),
+        comment="장비-모자",
     )
     clothes: Mapped[str | None] = mapped_column(
-        String(64)
+        String(64),
+        comment="장비-옷",
     )
     cape: Mapped[str | None] = mapped_column(
-        String(64)
+        String(64),
+        comment="장비-망토",
     )
     gloves: Mapped[str | None] = mapped_column(
-        String(64)
+        String(64),
+        comment="장비-장갑",
     )
     shoes: Mapped[str | None] = mapped_column(
-        String(64)
+        String(64),
+        comment="장비-신발",
     )
     weapon: Mapped[str | None] = mapped_column(
-        String(64)
+        String(64),
+        comment="장비-무기",
     )
     face: Mapped[str | None] = mapped_column(
-        String(64)
+        String(64),
+        comment="장비-얼굴",
     )
     ring_1: Mapped[str | None] = mapped_column(
-        String(64)
+        String(64),
+        comment="장비-반지1",
     )
     ring_2: Mapped[str | None] = mapped_column(
-        String(64)
+        String(64),
+        comment="장비-반지2",
     )
     necklace: Mapped[str | None] = mapped_column(
-        String(64)
+        String(64),
+        comment="장비-목걸이",
     )
