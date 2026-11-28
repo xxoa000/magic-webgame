@@ -2,7 +2,9 @@ from logging.config import fileConfig
 
 from app.core.base import Base
 from app.core.database import database_url, engine
-from app.modules.users.usr_model import User
+from app.modules.characters import char_model, costom_model, inven_model
+from app.modules.explore import item_model
+from app.modules.users import usr_model
 
 from alembic import context
 

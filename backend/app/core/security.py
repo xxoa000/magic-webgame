@@ -24,7 +24,7 @@ def verify_pw(password:str, hashed_pw:str) -> bool:
 def create_access_token(user_id: int) -> str:
     """ AccessToken 생성. """
     now = datetime.now(timezone.utc)
-    # 사용자 ID 와 만료 시각으로 payload 만들기
+    # 사용자 ID 와 만료 시각으로 payload 딕셔너리 만들기
     # sub: subject-토큰의 주인, exp: expiration-만료시간
     # timedelta(): 시간의 길이를 나타내는 객체
     payload = {

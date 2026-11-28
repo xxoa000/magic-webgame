@@ -37,52 +37,52 @@ class CharEquip(Base):
     __table_args__ = (
         ForeignKeyConstraint(
             ("char_id", "hat"),
-            ("inventory.char_id", "inventory.item_code"),
+            ("inventory.char_id", "inventory.item_id"),
             name="fk_char_equip_hat_inventory",
         ),
         ForeignKeyConstraint(
             ("char_id", "clothes"),
-            ("inventory.char_id", "inventory.item_code"),
+            ("inventory.char_id", "inventory.item_id"),
             name="fk_char_equip_clothes_inventory",
         ),
         ForeignKeyConstraint(
             ("char_id", "cape"),
-            ("inventory.char_id", "inventory.item_code"),
+            ("inventory.char_id", "inventory.item_id"),
             name="fk_char_equip_cape_inventory",
         ),
         ForeignKeyConstraint(
             ("char_id", "gloves"),
-            ("inventory.char_id", "inventory.item_code"),
+            ("inventory.char_id", "inventory.item_id"),
             name="fk_char_equip_gloves_inventory",
         ),
         ForeignKeyConstraint(
             ("char_id", "shoes"),
-            ("inventory.char_id", "inventory.item_code"),
+            ("inventory.char_id", "inventory.item_id"),
             name="fk_char_equip_shoes_inventory",
         ),
         ForeignKeyConstraint(
             ("char_id", "weapon"),
-            ("inventory.char_id", "inventory.item_code"),
+            ("inventory.char_id", "inventory.item_id"),
             name="fk_char_equip_weapon_inventory",
         ),
         ForeignKeyConstraint(
             ("char_id", "face"),
-            ("inventory.char_id", "inventory.item_code"),
+            ("inventory.char_id", "inventory.item_id"),
             name="fk_char_equip_face_inventory",
         ),
         ForeignKeyConstraint(
             ("char_id", "ring_1"),
-            ("inventory.char_id", "inventory.item_code"),
+            ("inventory.char_id", "inventory.item_id"),
             name="fk_char_equip_ring_1_inventory",
         ),
         ForeignKeyConstraint(
             ("char_id", "ring_2"),
-            ("inventory.char_id", "inventory.item_code"),
+            ("inventory.char_id", "inventory.item_id"),
             name="fk_char_equip_ring_2_inventory",
         ),
         ForeignKeyConstraint(
             ("char_id", "necklace"),
-            ("inventory.char_id", "inventory.item_code"),
+            ("inventory.char_id", "inventory.item_id"),
             name="fk_char_equip_necklace_inventory",
         ),
     )
@@ -93,43 +93,43 @@ class CharEquip(Base):
         primary_key=True,
         comment="캐릭터 id",
     )
-    hat: Mapped[str | None] = mapped_column(
-        String(64),
-        comment="장비-모자",
+    hat: Mapped[int | None] = mapped_column(
+        BigInteger,
+        comment="장비: 모자",
     )
-    clothes: Mapped[str | None] = mapped_column(
-        String(64),
-        comment="장비-옷",
+    clothes: Mapped[int | None] = mapped_column(
+        BigInteger,
+        comment="장비: 옷",
     )
-    cape: Mapped[str | None] = mapped_column(
-        String(64),
-        comment="장비-망토",
+    cape: Mapped[int | None] = mapped_column(
+        BigInteger,
+        comment="장비: 망토",
     )
-    gloves: Mapped[str | None] = mapped_column(
-        String(64),
-        comment="장비-장갑",
+    gloves: Mapped[int | None] = mapped_column(
+        BigInteger,
+        comment="장비: 장갑",
     )
-    shoes: Mapped[str | None] = mapped_column(
-        String(64),
-        comment="장비-신발",
+    shoes: Mapped[int | None] = mapped_column(
+        BigInteger,
+        comment="장비: 신발",
     )
-    weapon: Mapped[str | None] = mapped_column(
-        String(64),
-        comment="장비-무기",
+    weapon: Mapped[int | None] = mapped_column(
+        BigInteger,
+        comment="장비: 무기",
     )
-    face: Mapped[str | None] = mapped_column(
-        String(64),
-        comment="장비-얼굴",
+    face: Mapped[int | None] = mapped_column(
+        BigInteger,
+        comment="장비: 얼굴",
     )
-    ring_1: Mapped[str | None] = mapped_column(
-        String(64),
-        comment="장비-반지1",
+    ring_1: Mapped[int | None] = mapped_column(
+        BigInteger,
+        comment="장비: 반지1",
     )
-    ring_2: Mapped[str | None] = mapped_column(
-        String(64),
-        comment="장비-반지2",
+    ring_2: Mapped[int | None] = mapped_column(
+        BigInteger,
+        comment="장비: 반지2",
     )
-    necklace: Mapped[str | None] = mapped_column(
-        String(64),
-        comment="장비-목걸이",
+    necklace: Mapped[int | None] = mapped_column(
+        BigInteger,
+        comment="장비: 목걸이",
     )

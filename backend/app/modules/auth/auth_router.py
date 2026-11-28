@@ -15,13 +15,14 @@ from app.modules.auth.auth_service import AuthService
 
 router = APIRouter(prefix="/auth")
 
+
 # test 용도. 실제 코드적 활용은 없음
 @router.get("/me")
 def me(current_user: CurrentUser) -> dict[str, int]:
     return {"id": current_user.id}
 
 
-@router.post("/signup", response_model = UserResponse, status_code=201)
+@router.post("/signup", response_model = UserResponse, status_code=201)     # created
 def signup(data:UserCreate, db: DBSession):
     """ 회원가입. """
     service = AuthService(db, redis_client)
@@ -32,11 +33,10 @@ def signup(data:UserCreate, db: DBSession):
 def login(data: LoginRequest, db: DBSession) -> TokenResponse:
     """ 로그인. """
     service = AuthService(db, redis_client)
-    user = service.authenticate_me(data)
-    # app.core.security 에서 만들어둔 토큰 생성 메서드 호출 -> JWT 발급
-    token = create_access_token(user.id)
-    # TokenResponse 반환
-    return TokenResponse(access_token=token)
+    user = service.authenticate_me(data)       # 아이디, 비밀번호 검증
+    # app.core.security 에서 만들어둔 토큰 생성 메서드 호출 -> JWT Token 발급
+    acc_token = create_access_token(user.id)
+    return TokenResponse(access_token=acc_token)    # TokenResponse 반환
 
 
 @router.post("/logout", status_code=204)

@@ -1,3 +1,9 @@
+## 터미널 명령어
+``` bash
+PROMPT='%1~ %# '
+```
+경로의 제일 안쪽 폴더만 이름에 뜨도록 하는 명령어
+
 ## 코드 작성 중 사용할 명령어
 ```bash
 poetry run ruff check . --fix
